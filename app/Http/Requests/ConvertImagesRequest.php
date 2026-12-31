@@ -26,7 +26,6 @@ class ConvertImagesRequest extends FormRequest
             'images.*' => ['required', 'file', 'mimetypes:image/*', 'max:30720'],
             'format' => ['required', 'string', 'in:WebP,JPG,PNG,AVIF,GIF,TIFF'],
             'quality' => ['required', 'integer', 'between:1,100'],
-            'max_width' => ['nullable', 'integer', 'min:1'],
         ];
     }
 

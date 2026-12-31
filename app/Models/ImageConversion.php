@@ -14,7 +14,6 @@ class ImageConversion extends Model
         'mime_type',
         'target_format',
         'quality',
-        'max_width',
         'status',
         'output_name',
         'output_path',
@@ -27,7 +26,6 @@ class ImageConversion extends Model
         return [
             'original_size' => 'integer',
             'quality' => 'integer',
-            'max_width' => 'integer',
             'output_size' => 'integer',
         ];
     }

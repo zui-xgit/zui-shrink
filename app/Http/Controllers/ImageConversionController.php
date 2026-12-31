@@ -29,7 +29,6 @@ class ImageConversionController extends Controller
                 'mime_type' => $image->getMimeType(),
                 'target_format' => $validated['format'],
                 'quality' => (int) $validated['quality'],
-                'max_width' => isset($validated['max_width']) ? (int) $validated['max_width'] : null,
                 'status' => 'pending',
             ]);
 

@@ -76,7 +76,6 @@ class ImageConversionTest extends TestCase
             ],
             'format' => 'WebP',
             'quality' => 80,
-            'max_width' => 1200,
         ]);
 
         $response->assertCreated()
@@ -88,7 +87,6 @@ class ImageConversionTest extends TestCase
         $this->assertSame('first.png', $conversion->original_name);
         $this->assertSame('WebP', $conversion->target_format);
         $this->assertSame(80, $conversion->quality);
-        $this->assertSame(1200, $conversion->max_width);
         $this->assertSame('pending', $conversion->status);
         Storage::disk('local')->assertExists($conversion->original_path);
     }

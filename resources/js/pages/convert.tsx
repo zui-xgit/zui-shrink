@@ -15,7 +15,6 @@ export default function Welcome() {
     const [options, setOptions] = useState<ConversionOptions>({
         format: 'WebP',
         quality: '80',
-        maxWidth: '',
     });
     const [results, setResults] = useState<ConversionResult[]>([]);
     const [isConverting, setIsConverting] = useState(false);
@@ -88,9 +87,6 @@ export default function Welcome() {
         files.forEach((item) => formData.append('images[]', item.file));
         formData.append('format', options.format);
         formData.append('quality', options.quality);
-        if (options.maxWidth.trim() !== '') {
-            formData.append('max_width', options.maxWidth.trim());
-        }
 
         const csrfCookie = document.cookie
             .split('; ')

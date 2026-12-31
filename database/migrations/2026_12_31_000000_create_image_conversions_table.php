@@ -20,7 +20,6 @@ return new class extends Migration
             $table->string('mime_type')->nullable();
             $table->string('target_format', 16);
             $table->unsignedTinyInteger('quality');
-            $table->unsignedInteger('max_width')->nullable();
             $table->string('status', 20)->default('pending')->index();
             $table->string('output_name')->nullable();
             $table->string('output_path')->nullable();

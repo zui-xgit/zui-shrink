@@ -1,9 +1,17 @@
-import { ChevronDown } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 import {
     OUTPUT_FORMATS,
     type ConversionOptions,
     type OutputFormat,
 } from '@/lib/converter';
+import { cn } from '@/lib/utils';
 
 interface OptionsProps {
     options: ConversionOptions;
@@ -11,8 +19,8 @@ interface OptionsProps {
     disabled?: boolean;
 }
 
-const fieldClass =
-    'w-full rounded-xl border border-zui-border bg-zui-bg px-4 py-2.5 text-sm text-zui-text transition-colors hover:border-zui-border-strong focus:border-zui-link focus:outline-none focus-visible:ring-2 focus-visible:ring-zui-link/40 disabled:cursor-not-allowed disabled:opacity-60';
+const fieldClassName =
+    'flex h-11 w-full items-center rounded-xl border border-zui-border bg-zui-bg px-4 py-2 text-sm leading-5 text-zui-text shadow-none transition-colors hover:border-zui-border-strong focus-visible:border-zui-link focus-visible:ring-2 focus-visible:ring-zui-link/40 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-zui-bg dark:hover:bg-zui-bg';
 
 export function ConversionOptionsRow({
     options,
@@ -24,7 +32,7 @@ export function ConversionOptionsRow({
             aria-label="Conversion options"
             className="rounded-2xl border border-zui-border bg-zui-surface p-6 sm:p-8"
         >
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div className="space-y-2">
                     <label
                         htmlFor="convert-to"
@@ -32,30 +40,38 @@ export function ConversionOptionsRow({
                     >
                         Convert to
                     </label>
-                    <div className="relative">
-                        <select
+                    <Select
+                        value={options.format}
+                        onValueChange={(value) =>
+                            onChange({
+                                ...options,
+                                format: value as OutputFormat,
+                            })
+                        }
+                        disabled={disabled}
+                    >
+                        <SelectTrigger
                             id="convert-to"
-                            value={options.format}
-                            disabled={disabled}
-                            onChange={(event) =>
-                                onChange({
-                                    ...options,
-                                    format: event.target.value as OutputFormat,
-                                })
-                            }
-                            className={`${fieldClass} appearance-none pr-10`}
+                            size="default"
+                            className={cn(
+                                fieldClassName,
+                                'justify-between data-[size=default]:h-11 *:data-[slot=select-value]:text-zui-text data-[placeholder]:text-zui-muted [&_svg]:size-4 [&_svg]:text-zui-muted [&_svg]:opacity-100',
+                            )}
                         >
+                            <SelectValue placeholder="Select a format" />
+                        </SelectTrigger>
+                        <SelectContent className="rounded-xl border-zui-border bg-zui-surface text-zui-text shadow-lg">
                             {OUTPUT_FORMATS.map((format) => (
-                                <option key={format} value={format}>
+                                <SelectItem
+                                    key={format}
+                                    value={format}
+                                    className="rounded-lg text-zui-text focus:bg-zui-surface-hover focus:text-zui-text"
+                                >
                                     {format}
-                                </option>
+                                </SelectItem>
                             ))}
-                        </select>
-                        <ChevronDown
-                            aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-zui-muted"
-                        />
-                    </div>
+                        </SelectContent>
+                    </Select>
                     <p className="text-xs text-zui-muted">Output format</p>
                 </div>
 
@@ -66,7 +82,7 @@ export function ConversionOptionsRow({
                     >
                         Quality
                     </label>
-                    <input
+                    <Input
                         id="quality"
                         type="number"
                         min={1}
@@ -77,32 +93,12 @@ export function ConversionOptionsRow({
                         onChange={(event) =>
                             onChange({ ...options, quality: event.target.value })
                         }
-                        className={`${fieldClass} tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
+                        className={cn(
+                            fieldClassName,
+                            'tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
+                        )}
                     />
                     <p className="text-xs text-zui-muted">1–100</p>
-                </div>
-
-                <div className="space-y-2">
-                    <label
-                        htmlFor="max-width"
-                        className="block text-sm font-medium text-zui-text"
-                    >
-                        Max width
-                    </label>
-                    <input
-                        id="max-width"
-                        type="number"
-                        min={1}
-                        step={1}
-                        placeholder="Original width"
-                        value={options.maxWidth}
-                        disabled={disabled}
-                        onChange={(event) =>
-                            onChange({ ...options, maxWidth: event.target.value })
-                        }
-                        className={`${fieldClass} tabular-nums placeholder:text-zui-muted/70 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
-                    />
-                    <p className="text-xs text-zui-muted">Optional · pixels</p>
                 </div>
             </div>
         </section>

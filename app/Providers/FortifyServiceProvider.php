@@ -12,6 +12,9 @@ use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\Contracts\LogoutResponse; 
+use Laravel\Fortify\Contracts\LoginResponse; 
+
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -21,6 +24,7 @@ class FortifyServiceProvider extends ServiceProvider
     public function register(): void
     {
         //
+        $this->registerCustomRedirects(); 
     }
 
     /**
@@ -31,6 +35,23 @@ class FortifyServiceProvider extends ServiceProvider
         $this->configureActions();
         $this->configureViews();
         $this->configureRateLimiting();
+    }
+
+    private function registerCustomRedirects(): void 
+    {
+        $this->app->instance(LoginResponse::class, new class implements LoginResponse {
+            public function toResponse($request)
+            {
+                return redirect('/admin/overview');
+                }
+        });
+        $this->app->instance(LogoutResponse::class, new class implements LogoutResponse {
+            public function toResponse($request)
+            {
+                return redirect('/admin');
+            }
+        });
+        
     }
 
     /**

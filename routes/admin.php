@@ -3,7 +3,8 @@
 use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('admin', [AdminController::class, 'show']);
+    
+Route::get('admin', [AdminController::class, 'show'])->middleware('guest');
 
 Route::middleware(['auth'])->group(function () {
     Route::inertia('admin/overview', 'admin/overview')->name('admin.overview');

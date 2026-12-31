@@ -14,7 +14,6 @@ export interface SelectedFile {
 export interface ConversionOptions {
     format: OutputFormat;
     quality: string;
-    maxWidth: string;
 }
 
 export interface ConversionResult {
