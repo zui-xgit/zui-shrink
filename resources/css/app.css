@@ -1,6 +1,6 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@import 'tw-animate-css';
+@import "tw-animate-css";
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -9,9 +9,9 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -59,6 +59,26 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    /* -------------------------------------------
+       zui-shrink custom tokens
+       ------------------------------------------- */
+    --color-zui-bg: var(--zui-bg);
+    --color-zui-surface: var(--zui-surface);
+    --color-zui-surface-hover: var(--zui-surface-hover);
+    --color-zui-border: var(--zui-border);
+    --color-zui-border-strong: var(--zui-border-strong);
+    --color-zui-text: var(--zui-text);
+    --color-zui-muted: var(--zui-muted);
+    --color-zui-blue: #2c6eb5;
+    --color-zui-blue-hover: var(--zui-blue-hover);
+    --color-zui-link: var(--zui-link);
+    --color-zui-error: var(--zui-error);
+    --color-zui-error-surface: var(--zui-error-surface);
+    --color-zui-error-border: var(--zui-error-border);
+    /* -------------------------------------------
+       end zui-shrink custom tokens
+       ------------------------------------------- */
 }
 
 :root {
@@ -95,6 +115,25 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.87 0 0);
+
+    /* -------------------------------------------
+       zui-shrink custom tokens
+       ------------------------------------------- */
+    --zui-bg: #f6f8fb;
+    --zui-surface: #ffffff;
+    --zui-surface-hover: #f1f5f9;
+    --zui-border: #d7e0ea;
+    --zui-border-strong: #b7c6d8;
+    --zui-text: #111827;
+    --zui-muted: #5f7083;
+    --zui-blue-hover: #245f9d;
+    --zui-link: #2c6eb5;
+    --zui-error: #dc4a4a;
+    --zui-error-surface: #fdebec;
+    --zui-error-border: #f2c9cd;
+    /* -------------------------------------------
+       end zui-shrink custom tokens
+       ------------------------------------------- */
 }
 
 .dark {
@@ -130,6 +169,25 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(0.269 0 0);
     --sidebar-ring: oklch(0.439 0 0);
+
+    /* -------------------------------------------
+       zui-shrink custom tokens
+       ------------------------------------------- */
+    --zui-bg: #0b0f14;
+    --zui-surface: #121820;
+    --zui-surface-hover: #171f2a;
+    --zui-border: #242e3b;
+    --zui-border-strong: #344052;
+    --zui-text: #e8edf4;
+    --zui-muted: #93a0b0;
+    --zui-blue-hover: #3178c2;
+    --zui-link: #5b9ee2;
+    --zui-error: #f08a8a;
+    --zui-error-surface: #23161a;
+    --zui-error-border: #4e2a30;
+    /* -------------------------------------------
+       end zui-shrink custom tokens
+       ------------------------------------------- */
 }
 
 @layer base {
@@ -139,5 +197,41 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+
+    html {
+        background-color: var(--color-zui-bg);
+    }
+
+    ::selection {
+        background-color: var(--color-zui-blue);
+        color: #ffffff;
+    }
+
+    input,
+    select,
+    textarea {
+        caret-color: var(--color-zui-link);
+    }
+}
+
+@keyframes zui-row-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.zui-row-in {
+    animation: zui-row-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zui-row-in {
+        animation: none;
     }
 }

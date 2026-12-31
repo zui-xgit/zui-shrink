@@ -1,12 +1,13 @@
 <?php
 
+use App\Http\Controllers\ImageConversionController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::inertia('/', 'convert')->name('home');
+Route::post('convert', [ImageConversionController::class, 'store'])->name('convert.store');
+Route::inertia('privacy', 'privacy')->name('privacy');
+Route::inertia('terms', 'terms')->name('terms');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
-});
 
 
 require __DIR__.'/admin.php';
