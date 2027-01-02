@@ -1,4 +1,4 @@
-export const OUTPUT_FORMATS = ['WebP', 'JPG', 'PNG', 'AVIF', 'GIF', 'TIFF'] as const;
+export const OUTPUT_FORMATS = ['WebP', 'JPG', 'PNG', 'AVIF', 'GIF', 'BMP'] as const;
 
 export type OutputFormat = (typeof OUTPUT_FORMATS)[number];
 
@@ -22,6 +22,7 @@ export interface ConversionResult {
     size: number;
     status: 'success' | 'pending' | 'failed';
     error?: string;
+    download_url?: string;
 }
 
 const EXTENSIONS: Record<OutputFormat, string> = {
@@ -30,7 +31,7 @@ const EXTENSIONS: Record<OutputFormat, string> = {
     PNG: 'png',
     AVIF: 'avif',
     GIF: 'gif',
-    TIFF: 'tiff',
+    BMP: 'bmp',
 };
 
 export function formatBytes(bytes: number): string {

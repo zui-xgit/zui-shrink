@@ -9,7 +9,6 @@ class ImageConversion extends Model
     protected $fillable = [
         'batch_id',
         'original_name',
-        'original_path',
         'original_size',
         'mime_type',
         'target_format',

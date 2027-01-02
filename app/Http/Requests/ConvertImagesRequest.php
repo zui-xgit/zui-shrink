@@ -23,8 +23,13 @@ class ConvertImagesRequest extends FormRequest
     {
         return [
             'images' => ['required', 'array', 'min:1', 'max:10'],
-            'images.*' => ['required', 'file', 'mimetypes:image/*', 'max:30720'],
-            'format' => ['required', 'string', 'in:WebP,JPG,PNG,AVIF,GIF,TIFF'],
+            'images.*' => [
+                'required',
+                'file',
+                'mimetypes:image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp',
+                'max:30720',
+            ],
+            'format' => ['required', 'string', 'in:WebP,JPG,PNG,AVIF,GIF,BMP'],
             'quality' => ['required', 'integer', 'between:1,100'],
         ];
     }
@@ -41,7 +46,7 @@ class ConvertImagesRequest extends FormRequest
             'images.min' => 'Select at least one image to convert.',
             'images.max' => 'You can convert up to 10 images at a time.',
             'images.*.file' => 'Each item must be an uploaded file.',
-            'images.*.mimetypes' => 'Only image files are accepted.',
+            'images.*.mimetypes' => 'Only JPG, PNG, WebP, GIF, AVIF, and BMP images are accepted.',
             'images.*.max' => 'Each image must be 30MB or smaller.',
         ];
     }

@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->uuid('batch_id')->index();
             $table->string('original_name');
-            $table->string('original_path');
             $table->unsignedBigInteger('original_size');
             $table->string('mime_type')->nullable();
             $table->string('target_format', 16);

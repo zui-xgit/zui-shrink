@@ -13,6 +13,8 @@ interface ResultsProps {
     options: ConversionOptions;
     isConverting: boolean;
     onDownload: (result: ConversionResult) => void;
+    onDownloadAll: () => void;
+    canDownloadAll: boolean;
 }
 
 export function ResultsList({
@@ -21,6 +23,8 @@ export function ResultsList({
     options,
     isConverting,
     onDownload,
+    onDownloadAll,
+    canDownloadAll,
 }: ResultsProps) {
     const succeeded = results.filter((result) => result.status === 'success').length;
     const pending = results.filter((result) => result.status === 'pending').length;
@@ -51,10 +55,26 @@ export function ResultsList({
             aria-busy={isConverting}
             className="rounded-2xl border border-zui-border bg-zui-surface p-6 sm:p-8"
         >
-            <div className="flex items-baseline justify-between gap-4">
-                <h2 className="text-sm font-medium text-zui-text">Results</h2>
-                {summary && (
-                    <p className="text-xs tabular-nums text-zui-muted">{summary}</p>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-baseline gap-3">
+                    <h2 className="text-sm font-medium text-zui-text">Results</h2>
+                    {summary && (
+                        <p className="text-xs tabular-nums text-zui-muted">{summary}</p>
+                    )}
+                </div>
+
+                {canDownloadAll && !isConverting && (
+                    <button
+                        type="button"
+                        onClick={onDownloadAll}
+                        className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-zui-border px-3.5 py-2 text-xs font-medium text-zui-link transition-colors hover:border-zui-link/60 hover:bg-zui-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zui-link"
+                    >
+                        <Download
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 stroke-[1.75]"
+                        />
+                        Download all
+                    </button>
                 )}
             </div>
 

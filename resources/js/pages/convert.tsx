@@ -17,6 +17,7 @@ export default function Welcome() {
         quality: '80',
     });
     const [results, setResults] = useState<ConversionResult[]>([]);
+    const [downloadAllUrl, setDownloadAllUrl] = useState<string | null>(null);
     const [isConverting, setIsConverting] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -49,6 +50,7 @@ export default function Welcome() {
         if (accepted.length > 0) {
             setFiles((current) => [...current, ...accepted]);
             setResults([]);
+            setDownloadAllUrl(null);
             setError(null);
         }
     };
@@ -60,6 +62,7 @@ export default function Welcome() {
         }
         setFiles((current) => current.filter((item) => item.id !== id));
         setResults([]);
+        setDownloadAllUrl(null);
         setError(null);
     };
 
@@ -71,6 +74,7 @@ export default function Welcome() {
         });
         setFiles([]);
         setResults([]);
+        setDownloadAllUrl(null);
         setError(null);
     };
 
@@ -82,6 +86,7 @@ export default function Welcome() {
         setError(null);
         setIsConverting(true);
         setResults([]);
+        setDownloadAllUrl(null);
 
         const formData = new FormData();
         files.forEach((item) => formData.append('images[]', item.file));
@@ -100,7 +105,7 @@ export default function Welcome() {
                     'X-Requested-With': 'XMLHttpRequest',
                     ...(csrfCookie
                         ? {
-                            'X-CSRF-TOKEN': decodeURIComponent(
+                            'X-XSRF-TOKEN': decodeURIComponent(
                                 csrfCookie.slice('XSRF-TOKEN='.length),
                             ),
                         }
@@ -110,6 +115,8 @@ export default function Welcome() {
             });
 
             const data = (await response.json()) as {
+                batch_id?: string;
+                download_all_url?: string;
                 results?: ConversionResult[];
                 errors?: Record<string, string[]>;
                 message?: string;
@@ -125,6 +132,7 @@ export default function Welcome() {
                 return;
             }
 
+            setDownloadAllUrl(data.download_all_url ?? null);
             setResults(data.results ?? []);
         } catch {
             setError('Conversion failed. Try again with fewer or smaller images.');
@@ -133,8 +141,20 @@ export default function Welcome() {
         }
     };
 
-    const handleDownload = (_result: ConversionResult) => {
-        // PLACEHOLDER: wire this to your backend download endpoint.
+    const handleDownload = (result: ConversionResult) => {
+        if (!result.download_url) {
+            return;
+        }
+
+        window.location.assign(result.download_url);
+    };
+
+    const handleDownloadAll = () => {
+        if (!downloadAllUrl) {
+            return;
+        }
+
+        window.location.assign(downloadAllUrl);
     };
 
     return (
@@ -145,8 +165,8 @@ export default function Welcome() {
 
             <div className="mx-auto w-full max-w-3xl px-5 pt-12 pb-6 sm:px-8 sm:pt-16">
                 <div className="mb-10">
-                    <h1 className="text-3xl font-semibold tracking-tight text-balance text-zui-text sm:text-4xl">
-                        Convert images.
+                    <h1 className="text-2xl font-semibold tracking-tight text-balance text-zui-text sm:text-3xl">
+                        Convert and compress images automatically.
                     </h1>
                     <p className="mt-3 text-base text-zui-muted">
                         Drop images, pick a format, download.
@@ -208,6 +228,11 @@ export default function Welcome() {
                         options={options}
                         isConverting={isConverting}
                         onDownload={handleDownload}
+                        onDownloadAll={handleDownloadAll}
+                        canDownloadAll={
+                            Boolean(downloadAllUrl) &&
+                            results.filter((result) => result.status === 'success').length > 1
+                        }
                     />
                 </div>
             </div>
